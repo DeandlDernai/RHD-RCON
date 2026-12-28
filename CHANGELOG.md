@@ -4,6 +4,53 @@ All notable changes to RHD-RCON are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses semantic-ish versioning (`major.minor.patch`).
 
+## 1.0.10 - 2026-12-28
+
+### Added
+
+- **Restart on request (Server EXE, Reforger).** A script can ask RHD-RCON to
+  restart your server, for example after a mod update. Players get warnings
+  30/15/5/1 minutes before; an empty server is stopped right away. The
+  watchdog then starts it again. Off by default, set it up per server in
+  Edit server -> Watchdog.
+- **Global bans now reach Reforger servers.** Global bans and unbans are sent
+  with the player's Reforger UUID. Players whose UUID is not known yet are
+  skipped, and the tool tells you.
+- **Reforger: the Overview shows more.** Players joining and leaving, and the
+  messages, kicks and bans you send, now appear in the Overview.
+
+### Changed
+
+- **Bans are no longer lost when a server is offline.** Global bans and
+  unbans are sent once the server is connected again. Temporary bans only run
+  for the time that is left; expired ones are skipped with a note.
+- If a message, ban or unban could not be sent, the tool now says so. Your
+  text stays in the input field.
+- Arma 2: ä/ö/ü/ß are sent as ae/oe/ue/ss so they are readable in game, and
+  Cyrillic chat is displayed correctly.
+- Community ban import reports what was imported, what was skipped and why.
+- Moved to .NET 10 and updated third-party libraries. You still don't need to
+  install .NET.
+
+### Fixed
+
+- Offline ban/unban on "all servers" could stop with an error.
+- Unban could remove the wrong entry if the ban list had changed in the
+  meantime.
+- Editing a scheduled message, global task or restart plan could make it run
+  again too early.
+- Reforger: the player list could be wrong or outdated after a warning.
+- Reforger bans disappeared from the "Banned" column in the Player DB.
+- Player names can no longer cause wrong or missing lines in the Overview.
+
+### Before you update
+
+- Close RHD-RCON, replace the EXE and start it again. Your settings are kept.
+  The database is updated on the first start, and a backup is saved in the
+  `backups` folder first.
+- Global bans or unbans still waiting from an older version are sent the next
+  time the server connects.
+
 ## 1.0.9 - 2026-10-11
 
 ### Added
