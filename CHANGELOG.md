@@ -39,6 +39,9 @@ uses semantic-ish versioning (`major.minor.patch`).
   meantime.
 - Editing a scheduled message, global task or restart plan could make it run
   again too early.
+- Restart plans: changing the time later on the same day now works. Before, the
+  restart could be skipped and an Arma 2 server could stay locked. If a restart
+  fails, the tool tells you in the Overview.
 - Reforger: the player list could be wrong or outdated after a warning.
 - Reforger bans disappeared from the "Banned" column in the Player DB.
 - Player names can no longer cause wrong or missing lines in the Overview.
